@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>netstandard2.0</TargetFramework>
+    <IncludeBuildOutput>true</IncludeBuildOutput>
+		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+		<EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+	</PropertyGroup>
+
+  <PropertyGroup>
+    <PackageId>Nullref.Analyzers.CommandQueryGenerator</PackageId>
+    <Authors>Nullref Development</Authors>
+    <Company>Nullref</Company>
+    <Product>Analyzer to auto-create CQRS queries and commands</Product>
+    <Description>Source generator that creates MediatR queries, commands and handlers from attributed service interface methods.</Description>
+    <PackageProjectUrl>https://github.com/nullrefio/Nullref.CommandQueryGenerator</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/nullrefio/Nullref.CommandQueryGenerator</RepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Copyright>Copyright (c) 2026 Nullref</Copyright>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <PackageTags>Nullref.Analyzers.CommandQueryGenerator</PackageTags>
+    <NoPackageAnalysis>true</NoPackageAnalysis>
+  </PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
+		<PackageReference Include="Microsoft.CodeAnalysis.Analyzers">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+	</ItemGroup>
+
+  <ItemGroup>
+    <None Update="tools\*.ps1" CopyToOutputDirectory="Always" Pack="true" PackagePath="tools" />
+    <None Include="$(OutputPath)\$(AssemblyName).dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="true" />
+  </ItemGroup>
+  
+</Project>

@@ -1,0 +1,11 @@
+<Project>
+
+  <!-- Compute a single version timestamp once at build start, shared by all projects. -->
+  <PropertyGroup>
+    <BuildTimestamp>$([System.DateTime]::UtcNow.ToString("yyyy.MMdd.HHmm"))</BuildTimestamp>
+    <Version>$(BuildTimestamp)</Version>
+    <AssemblyVersion>$(BuildTimestamp)</AssemblyVersion>
+    <FileVersion>$(BuildTimestamp)</FileVersion>
+  </PropertyGroup>
+
+</Project>
